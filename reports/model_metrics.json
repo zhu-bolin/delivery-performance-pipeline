@@ -1,0 +1,107 @@
+{
+  "folds": [
+    {
+      "test_period": [
+        "2017-11-18",
+        "2018-02-18"
+      ],
+      "train_rows": 33333,
+      "test_rows": 20881,
+      "test_late_rate": 0.0913,
+      "models": {
+        "logistic_regression": {
+          "auc_pr": 0.1103,
+          "auc_pr_lift": 1.21,
+          "auc_roc": 0.5501,
+          "top_decile_capture": 0.1379
+        },
+        "gradient_boosting": {
+          "auc_pr": 0.1559,
+          "auc_pr_lift": 1.71,
+          "auc_roc": 0.6353,
+          "top_decile_capture": 0.1945
+        }
+      }
+    },
+    {
+      "test_period": [
+        "2018-02-18",
+        "2018-05-18"
+      ],
+      "train_rows": 54214,
+      "test_rows": 21317,
+      "test_late_rate": 0.1196,
+      "models": {
+        "logistic_regression": {
+          "auc_pr": 0.2465,
+          "auc_pr_lift": 2.06,
+          "auc_roc": 0.7212,
+          "top_decile_capture": 0.2537
+        },
+        "gradient_boosting": {
+          "auc_pr": 0.2526,
+          "auc_pr_lift": 2.11,
+          "auc_roc": 0.7074,
+          "top_decile_capture": 0.2733
+        }
+      }
+    },
+    {
+      "test_period": [
+        "2018-05-18",
+        "2018-08-18"
+      ],
+      "train_rows": 75531,
+      "test_rows": 19063,
+      "test_late_rate": 0.0389,
+      "models": {
+        "logistic_regression": {
+          "auc_pr": 0.0852,
+          "auc_pr_lift": 2.19,
+          "auc_roc": 0.7349,
+          "top_decile_capture": 0.217
+        },
+        "gradient_boosting": {
+          "auc_pr": 0.06,
+          "auc_pr_lift": 1.54,
+          "auc_roc": 0.6453,
+          "top_decile_capture": 0.1941
+        }
+      }
+    }
+  ],
+  "mean_over_folds": {
+    "logistic_regression": {
+      "auc_pr": 0.1473,
+      "auc_pr_lift": 1.82,
+      "auc_roc": 0.6687,
+      "top_decile_capture": 0.2029
+    },
+    "gradient_boosting": {
+      "auc_pr": 0.1562,
+      "auc_pr_lift": 1.7867,
+      "auc_roc": 0.6627,
+      "top_decile_capture": 0.2206
+    }
+  },
+  "best_model": "logistic_regression",
+  "feature_importance_latest_fold": {
+    "promised_days": 0.0406,
+    "order_volume_7d": 0.0083,
+    "network_late_rate_14d": 0.0046,
+    "seller_state": 0.0035,
+    "weight_kg": 0.0026,
+    "price_total": 0.0024,
+    "n_sellers": 0.0015,
+    "n_items": 0.001,
+    "seller_prior_late_rate": 0.0005,
+    "purchase_month": 0.0003,
+    "purchase_weekday": 0.0002,
+    "freight_total": -0.0003,
+    "seller_prior_shipments": -0.0008,
+    "route_prior_late_rate": -0.0014,
+    "customer_state": -0.0095,
+    "distance_km": -0.0132,
+    "is_intrastate": -0.0189
+  }
+}

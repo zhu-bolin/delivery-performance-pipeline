@@ -1,0 +1,55 @@
+{
+  "shipments": 96427,
+  "on_time_rate": 0.9325291181364392,
+  "best_month": "Jun 2018",
+  "best_month_rate": 0.9885151763740772,
+  "worst_month": "Mar 2018",
+  "worst_month_rate": 0.8103669855776096,
+  "avg_promised_days": 23.20651947215356,
+  "late_handling_days": 5.558628533081875,
+  "ontime_handling_days": 2.6535144922310683,
+  "late_last_mile_days": 27.051524831649832,
+  "ontime_last_mile_days": 7.985106459520953,
+  "worst_route": "SP->MA",
+  "worst_route_rate": 0.8105906313645621,
+  "worst_route_shipments": 491,
+  "review_early": 4.313135913955781,
+  "review_8plus_late": 1.678102189781022,
+  "dq_rules": [
+    {
+      "rule_name": "carrier_before_approval",
+      "dq_action": "null:handling_days",
+      "orders": 1350
+    },
+    {
+      "rule_name": "missing_location",
+      "dq_action": "null:distance_km",
+      "orders": 479
+    },
+    {
+      "rule_name": "transit_too_long",
+      "dq_action": "reject",
+      "orders": 43
+    },
+    {
+      "rule_name": "delivered_before_carrier",
+      "dq_action": "null:last_mile_days",
+      "orders": 23
+    },
+    {
+      "rule_name": "missing_approved_date",
+      "dq_action": "null:handling_days",
+      "orders": 14
+    },
+    {
+      "rule_name": "missing_delivered_date",
+      "dq_action": "reject",
+      "orders": 8
+    },
+    {
+      "rule_name": "missing_carrier_date",
+      "dq_action": "null:handling_days,last_mile_days",
+      "orders": 2
+    }
+  ]
+}
