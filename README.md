@@ -4,6 +4,8 @@ How often does a shipment arrive by the date the customer was promised, and when
 
 This project loads about 100K real e-commerce orders (the public Olist dataset from Brazil, 2016–2018) through a tested Python ETL into SQL Server. It builds a star schema with data-quality auditing, serves reporting views to a Power BI dashboard, and backtests a model that flags at-risk orders at the moment they are placed.
 
+The KPI definitions in this pipeline are catalogued and reconciled against other reports in a follow-up project, [kpi-catalog](https://github.com/zhu-bolin/kpi-catalog).
+
 ## Key findings
 
 From 96,427 delivered shipments across 2,959 sellers and 408 state-to-state routes:
