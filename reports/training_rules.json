@@ -13,16 +13,16 @@
           "unknown_at_cutoff": 1997,
           "late_rate_last_45_days": 0.0483,
           "logistic_regression": {
-            "auc_pr": 0.1102,
+            "auc_pr": 0.1103,
             "auc_pr_lift": 1.21,
-            "auc_roc": 0.5498,
+            "auc_roc": 0.5501,
             "top_decile_capture": 0.1379
           },
           "gradient_boosting": {
-            "auc_pr": 0.1595,
-            "auc_pr_lift": 1.75,
-            "auc_roc": 0.6405,
-            "top_decile_capture": 0.2108
+            "auc_pr": 0.1559,
+            "auc_pr_lift": 1.71,
+            "auc_roc": 0.6353,
+            "top_decile_capture": 0.1945
           }
         },
         "delivered before the cutoff": {
@@ -31,16 +31,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": 0.0192,
           "logistic_regression": {
-            "auc_pr": 0.1001,
-            "auc_pr_lift": 1.1,
-            "auc_roc": 0.5289,
-            "top_decile_capture": 0.1049
+            "auc_pr": 0.0999,
+            "auc_pr_lift": 1.09,
+            "auc_roc": 0.5287,
+            "top_decile_capture": 0.1044
           },
           "gradient_boosting": {
-            "auc_pr": 0.0934,
-            "auc_pr_lift": 1.02,
-            "auc_roc": 0.4749,
-            "top_decile_capture": 0.1049
+            "auc_pr": 0.0974,
+            "auc_pr_lift": 1.07,
+            "auc_roc": 0.4764,
+            "top_decile_capture": 0.1143
           }
         },
         "placed 45+ days before": {
@@ -51,14 +51,14 @@
           "logistic_regression": {
             "auc_pr": 0.1024,
             "auc_pr_lift": 1.12,
-            "auc_roc": 0.5205,
-            "top_decile_capture": 0.1217
+            "auc_roc": 0.521,
+            "top_decile_capture": 0.1227
           },
           "gradient_boosting": {
-            "auc_pr": 0.1202,
-            "auc_pr_lift": 1.32,
-            "auc_roc": 0.5795,
-            "top_decile_capture": 0.1442
+            "auc_pr": 0.1173,
+            "auc_pr_lift": 1.28,
+            "auc_roc": 0.5758,
+            "top_decile_capture": 0.1374
           }
         },
         "placed 45+ days before and delivered": {
@@ -67,16 +67,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": null,
           "logistic_regression": {
-            "auc_pr": 0.1019,
+            "auc_pr": 0.1018,
             "auc_pr_lift": 1.12,
             "auc_roc": 0.5189,
-            "top_decile_capture": 0.1253
+            "top_decile_capture": 0.1248
           },
           "gradient_boosting": {
-            "auc_pr": 0.1201,
-            "auc_pr_lift": 1.31,
-            "auc_roc": 0.5721,
-            "top_decile_capture": 0.1505
+            "auc_pr": 0.1159,
+            "auc_pr_lift": 1.27,
+            "auc_roc": 0.5661,
+            "top_decile_capture": 0.1421
           }
         },
         "delivered, or promised date passed": {
@@ -87,14 +87,14 @@
           "logistic_regression": {
             "auc_pr": 0.0991,
             "auc_pr_lift": 1.09,
-            "auc_roc": 0.5231,
-            "top_decile_capture": 0.107
+            "auc_roc": 0.5234,
+            "top_decile_capture": 0.1096
           },
           "gradient_boosting": {
-            "auc_pr": 0.1012,
-            "auc_pr_lift": 1.11,
-            "auc_roc": 0.4931,
-            "top_decile_capture": 0.118
+            "auc_pr": 0.1041,
+            "auc_pr_lift": 1.14,
+            "auc_roc": 0.4924,
+            "top_decile_capture": 0.1248
           }
         },
         "promised date passed (corrected)": {
@@ -103,16 +103,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": 0.0444,
           "logistic_regression": {
-            "auc_pr": 0.102,
+            "auc_pr": 0.1019,
             "auc_pr_lift": 1.12,
-            "auc_roc": 0.5227,
-            "top_decile_capture": 0.129
+            "auc_roc": 0.5223,
+            "top_decile_capture": 0.1285
           },
           "gradient_boosting": {
-            "auc_pr": 0.1298,
-            "auc_pr_lift": 1.42,
-            "auc_roc": 0.5971,
-            "top_decile_capture": 0.162
+            "auc_pr": 0.126,
+            "auc_pr_lift": 1.38,
+            "auc_roc": 0.5887,
+            "top_decile_capture": 0.1552
           }
         }
       },
@@ -123,18 +123,18 @@
             1.41
           ],
           "gradient_boosting": [
-            1.61,
-            1.93
+            1.58,
+            1.87
           ]
         },
         "promised date passed (corrected)": {
           "logistic_regression": [
             0.97,
-            1.31
+            1.3
           ],
           "gradient_boosting": [
-            1.32,
-            1.58
+            1.28,
+            1.51
           ]
         }
       },
@@ -142,18 +142,18 @@
       "test_late_rate": 0.0913,
       "original_rule_trimmed_to_corrected_size": {
         "logistic_regression": 1.19,
-        "gradient_boosting": 1.67
+        "gradient_boosting": 1.68
       },
       "gradient_boosting_lift_over_10_seeds": {
         "placed before the cutoff (original)": {
-          "min": 1.61,
-          "mean": 1.7,
-          "max": 1.78
+          "min": 1.59,
+          "mean": 1.69,
+          "max": 1.82
         },
         "promised date passed (corrected)": {
-          "min": 1.4,
-          "mean": 1.51,
-          "max": 1.7
+          "min": 1.34,
+          "mean": 1.48,
+          "max": 1.64
         }
       }
     },
@@ -171,14 +171,14 @@
           "logistic_regression": {
             "auc_pr": 0.2465,
             "auc_pr_lift": 2.06,
-            "auc_roc": 0.7213,
+            "auc_roc": 0.7212,
             "top_decile_capture": 0.2537
           },
           "gradient_boosting": {
-            "auc_pr": 0.2578,
-            "auc_pr_lift": 2.15,
-            "auc_roc": 0.7075,
-            "top_decile_capture": 0.2769
+            "auc_pr": 0.2526,
+            "auc_pr_lift": 2.11,
+            "auc_roc": 0.7074,
+            "top_decile_capture": 0.2733
           }
         },
         "delivered before the cutoff": {
@@ -187,16 +187,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": 0.0146,
           "logistic_regression": {
-            "auc_pr": 0.1955,
-            "auc_pr_lift": 1.63,
-            "auc_roc": 0.6705,
-            "top_decile_capture": 0.1898
+            "auc_pr": 0.1966,
+            "auc_pr_lift": 1.64,
+            "auc_roc": 0.6722,
+            "top_decile_capture": 0.189
           },
           "gradient_boosting": {
-            "auc_pr": 0.1106,
-            "auc_pr_lift": 0.92,
-            "auc_roc": 0.4697,
-            "top_decile_capture": 0.0839
+            "auc_pr": 0.1126,
+            "auc_pr_lift": 0.94,
+            "auc_roc": 0.4746,
+            "top_decile_capture": 0.0898
           }
         },
         "placed 45+ days before": {
@@ -205,16 +205,16 @@
           "unknown_at_cutoff": 3,
           "late_rate_last_45_days": null,
           "logistic_regression": {
-            "auc_pr": 0.188,
-            "auc_pr_lift": 1.57,
-            "auc_roc": 0.646,
-            "top_decile_capture": 0.1827
+            "auc_pr": 0.1887,
+            "auc_pr_lift": 1.58,
+            "auc_roc": 0.6471,
+            "top_decile_capture": 0.1835
           },
           "gradient_boosting": {
-            "auc_pr": 0.2337,
-            "auc_pr_lift": 1.95,
-            "auc_roc": 0.6753,
-            "top_decile_capture": 0.2537
+            "auc_pr": 0.2297,
+            "auc_pr_lift": 1.92,
+            "auc_roc": 0.6652,
+            "top_decile_capture": 0.2478
           }
         },
         "placed 45+ days before and delivered": {
@@ -223,16 +223,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": null,
           "logistic_regression": {
-            "auc_pr": 0.2002,
-            "auc_pr_lift": 1.67,
-            "auc_roc": 0.6691,
-            "top_decile_capture": 0.1937
+            "auc_pr": 0.2015,
+            "auc_pr_lift": 1.68,
+            "auc_roc": 0.6706,
+            "top_decile_capture": 0.1965
           },
           "gradient_boosting": {
-            "auc_pr": 0.2164,
-            "auc_pr_lift": 1.81,
-            "auc_roc": 0.676,
-            "top_decile_capture": 0.2349
+            "auc_pr": 0.2449,
+            "auc_pr_lift": 2.05,
+            "auc_roc": 0.6951,
+            "top_decile_capture": 0.2529
           }
         },
         "delivered, or promised date passed": {
@@ -241,16 +241,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": 0.0302,
           "logistic_regression": {
-            "auc_pr": 0.1931,
-            "auc_pr_lift": 1.61,
-            "auc_roc": 0.6505,
-            "top_decile_capture": 0.1984
+            "auc_pr": 0.1938,
+            "auc_pr_lift": 1.62,
+            "auc_roc": 0.6516,
+            "top_decile_capture": 0.198
           },
           "gradient_boosting": {
-            "auc_pr": 0.1836,
-            "auc_pr_lift": 1.53,
-            "auc_roc": 0.6118,
-            "top_decile_capture": 0.2067
+            "auc_pr": 0.1746,
+            "auc_pr_lift": 1.46,
+            "auc_roc": 0.5962,
+            "top_decile_capture": 0.2012
           }
         },
         "promised date passed (corrected)": {
@@ -259,16 +259,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": 0.0488,
           "logistic_regression": {
-            "auc_pr": 0.2146,
-            "auc_pr_lift": 1.79,
-            "auc_roc": 0.6866,
-            "top_decile_capture": 0.2153
+            "auc_pr": 0.2154,
+            "auc_pr_lift": 1.8,
+            "auc_roc": 0.6872,
+            "top_decile_capture": 0.2157
           },
           "gradient_boosting": {
-            "auc_pr": 0.2807,
-            "auc_pr_lift": 2.35,
-            "auc_roc": 0.7088,
-            "top_decile_capture": 0.2945
+            "auc_pr": 0.2775,
+            "auc_pr_lift": 2.32,
+            "auc_roc": 0.7092,
+            "top_decile_capture": 0.2855
           }
         }
       },
@@ -279,8 +279,8 @@
             2.27
           ],
           "gradient_boosting": [
-            1.95,
-            2.4
+            1.92,
+            2.34
           ]
         },
         "promised date passed (corrected)": {
@@ -289,27 +289,27 @@
             1.97
           ],
           "gradient_boosting": [
-            2.12,
-            2.59
+            2.1,
+            2.58
           ]
         }
       },
       "test_rows": 21317,
       "test_late_rate": 0.1196,
       "original_rule_trimmed_to_corrected_size": {
-        "logistic_regression": 2.05,
+        "logistic_regression": 2.06,
         "gradient_boosting": 2.28
       },
       "gradient_boosting_lift_over_10_seeds": {
         "placed before the cutoff (original)": {
           "min": 2.16,
-          "mean": 2.24,
+          "mean": 2.23,
           "max": 2.33
         },
         "promised date passed (corrected)": {
           "min": 2.22,
-          "mean": 2.3,
-          "max": 2.37
+          "mean": 2.29,
+          "max": 2.36
         }
       }
     },
@@ -325,16 +325,16 @@
           "unknown_at_cutoff": 2647,
           "late_rate_last_45_days": 0.0538,
           "logistic_regression": {
-            "auc_pr": 0.0855,
-            "auc_pr_lift": 2.2,
-            "auc_roc": 0.7353,
-            "top_decile_capture": 0.2156
+            "auc_pr": 0.0852,
+            "auc_pr_lift": 2.19,
+            "auc_roc": 0.7349,
+            "top_decile_capture": 0.217
           },
           "gradient_boosting": {
-            "auc_pr": 0.0604,
-            "auc_pr_lift": 1.55,
-            "auc_roc": 0.6402,
-            "top_decile_capture": 0.1887
+            "auc_pr": 0.06,
+            "auc_pr_lift": 1.54,
+            "auc_roc": 0.6453,
+            "top_decile_capture": 0.1941
           }
         },
         "delivered before the cutoff": {
@@ -345,14 +345,14 @@
           "logistic_regression": {
             "auc_pr": 0.085,
             "auc_pr_lift": 2.18,
-            "auc_roc": 0.7347,
-            "top_decile_capture": 0.221
+            "auc_roc": 0.7345,
+            "top_decile_capture": 0.2183
           },
           "gradient_boosting": {
-            "auc_pr": 0.05,
-            "auc_pr_lift": 1.29,
-            "auc_roc": 0.5689,
-            "top_decile_capture": 0.1671
+            "auc_pr": 0.0535,
+            "auc_pr_lift": 1.38,
+            "auc_roc": 0.5947,
+            "top_decile_capture": 0.159
           }
         },
         "placed 45+ days before": {
@@ -363,14 +363,14 @@
           "logistic_regression": {
             "auc_pr": 0.0763,
             "auc_pr_lift": 1.96,
-            "auc_roc": 0.7132,
-            "top_decile_capture": 0.1954
+            "auc_roc": 0.7129,
+            "top_decile_capture": 0.1941
           },
           "gradient_boosting": {
             "auc_pr": 0.0507,
             "auc_pr_lift": 1.3,
-            "auc_roc": 0.5734,
-            "top_decile_capture": 0.1509
+            "auc_roc": 0.5667,
+            "top_decile_capture": 0.1482
           }
         },
         "placed 45+ days before and delivered": {
@@ -379,16 +379,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": null,
           "logistic_regression": {
-            "auc_pr": 0.0769,
-            "auc_pr_lift": 1.98,
+            "auc_pr": 0.0768,
+            "auc_pr_lift": 1.97,
             "auc_roc": 0.7148,
-            "top_decile_capture": 0.1968
+            "top_decile_capture": 0.1941
           },
           "gradient_boosting": {
-            "auc_pr": 0.0536,
-            "auc_pr_lift": 1.38,
-            "auc_roc": 0.591,
-            "top_decile_capture": 0.1496
+            "auc_pr": 0.0511,
+            "auc_pr_lift": 1.31,
+            "auc_roc": 0.5721,
+            "top_decile_capture": 0.155
           }
         },
         "delivered, or promised date passed": {
@@ -397,16 +397,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": 0.0217,
           "logistic_regression": {
-            "auc_pr": 0.0844,
-            "auc_pr_lift": 2.17,
-            "auc_roc": 0.733,
-            "top_decile_capture": 0.2129
+            "auc_pr": 0.0839,
+            "auc_pr_lift": 2.16,
+            "auc_roc": 0.7327,
+            "top_decile_capture": 0.2116
           },
           "gradient_boosting": {
-            "auc_pr": 0.0575,
-            "auc_pr_lift": 1.48,
-            "auc_roc": 0.6412,
-            "top_decile_capture": 0.1644
+            "auc_pr": 0.0546,
+            "auc_pr_lift": 1.4,
+            "auc_roc": 0.6231,
+            "top_decile_capture": 0.1402
           }
         },
         "promised date passed (corrected)": {
@@ -415,16 +415,16 @@
           "unknown_at_cutoff": 0,
           "late_rate_last_45_days": 0.0376,
           "logistic_regression": {
-            "auc_pr": 0.0789,
-            "auc_pr_lift": 2.03,
-            "auc_roc": 0.7191,
-            "top_decile_capture": 0.2049
+            "auc_pr": 0.0788,
+            "auc_pr_lift": 2.02,
+            "auc_roc": 0.7183,
+            "top_decile_capture": 0.2022
           },
           "gradient_boosting": {
-            "auc_pr": 0.0537,
-            "auc_pr_lift": 1.38,
-            "auc_roc": 0.5885,
-            "top_decile_capture": 0.159
+            "auc_pr": 0.0529,
+            "auc_pr_lift": 1.36,
+            "auc_roc": 0.5923,
+            "top_decile_capture": 0.155
           }
         }
       },
@@ -432,11 +432,11 @@
         "placed before the cutoff (original)": {
           "logistic_regression": [
             1.9,
-            2.71
+            2.69
           ],
           "gradient_boosting": [
-            1.28,
-            2.07
+            1.29,
+            1.98
           ]
         },
         "promised date passed (corrected)": {
@@ -445,8 +445,8 @@
             2.52
           ],
           "gradient_boosting": [
-            1.16,
-            1.83
+            1.14,
+            1.76
           ]
         }
       },
@@ -454,18 +454,18 @@
       "test_late_rate": 0.0389,
       "original_rule_trimmed_to_corrected_size": {
         "logistic_regression": 2.19,
-        "gradient_boosting": 1.51
+        "gradient_boosting": 1.56
       },
       "gradient_boosting_lift_over_10_seeds": {
         "placed before the cutoff (original)": {
-          "min": 1.49,
-          "mean": 1.57,
-          "max": 1.67
+          "min": 1.48,
+          "mean": 1.56,
+          "max": 1.64
         },
         "promised date passed (corrected)": {
-          "min": 1.3,
-          "mean": 1.34,
-          "max": 1.41
+          "min": 1.26,
+          "mean": 1.33,
+          "max": 1.38
         }
       }
     }
