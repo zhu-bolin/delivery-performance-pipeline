@@ -2,7 +2,7 @@
 
 How often does a shipment arrive by the date the customer was promised, and when it doesn't, where does the time go?
 
-This project loads about 100K real e-commerce orders (the public Olist dataset from Brazil, 2016–2018) through a tested Python ETL into SQL Server. It builds a star schema with data-quality auditing, serves reporting views to a Power BI dashboard, and backtests a model that flags at-risk orders at the moment they are placed.
+This project takes 99,441 real e-commerce orders (the public Olist dataset from Brazil, 2016–2018) through a tested Python ETL into a star schema, on SQL Server or SQLite. It logs every data-quality fix, builds reporting views and charts, and backtests a model that flags at-risk orders at the moment they are placed. [`powerbi/`](powerbi/README.md) has the measures and build steps for a Power BI dashboard. The dashboard file itself isn't in the repo.
 
 The KPI definitions in this pipeline are catalogued and reconciled against other reports in a follow-up project, [kpi-catalog](https://github.com/zhu-bolin/kpi-catalog).
 
