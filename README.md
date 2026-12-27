@@ -130,7 +130,7 @@ python -m dpp all
 pytest
 ```
 
-`requirements.txt` has minimum versions. The corrected results were made with the exact versions in `requirements-lock.txt` on Python 3.13; other versions move gradient boosting slightly.
+`requirements.txt` has minimum versions. The corrected results were made with the exact versions in `requirements-lock.txt` on Python 3.13, and with the copy of the data in [Olist's own repository](https://github.com/olist/work-at-olist-data). Its freight amounts add up to 0.2% more than the Kaggle files', so a rerun on those can differ in the second decimal. On that copy the original code gives logistic regression 1.21×, 2.06× and 2.20×, against the 1.21×, 2.06× and 2.19× it gave on the Kaggle files.
 
 Then build the dashboard by following [`powerbi/README.md`](powerbi/README.md).
 
