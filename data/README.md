@@ -10,4 +10,4 @@ Olist also has the same files in its own GitHub repository, without a login:
 
 They're in its `datasets` folder. Everything computed from order dates and statuses comes out the same
 as with the Kaggle files, but freight amounts add up to 0.2% more and two more orders have no location.
-The original results in `reports/` come from the Kaggle files, the corrected backtest from this copy.
+All results in `reports/` come from the Kaggle files.
