@@ -1,10 +1,13 @@
 """Predict, at the moment an order is placed, whether it will arrive late.
 
-Two rules keep the evaluation honest:
+Three rules keep the evaluation honest:
 1. Only features known at purchase time. Nothing about handling, carrier
    handoff, or delivery is used as an input.
 2. Time-based split. Train on older orders, test on the most recent ones,
    the way the model would actually be used.
+3. Only outcomes known at the cutoff. An order whose promised date hasn't
+   passed when a test window starts can't be trained on, because nobody could
+   say yet whether it would be late (see known_at_cutoff).
 
 Track-record features (seller, route, whole network) are the easiest place to
 leak the future. Each one only counts shipments that had already been
@@ -19,6 +22,7 @@ import json
 
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.impute import SimpleImputer
@@ -38,6 +42,28 @@ CATEGORICAL = ["customer_state", "seller_state", "is_intrastate"]
 TARGET = "is_late"
 SMOOTHING = 20           # pseudo-shipments that pull small sellers/routes toward the overall rate
 CENSOR_BUFFER_DAYS = 45  # see module docstring
+METRICS_FILE = "model_metrics_corrected.json"   # model_metrics.json is the original run and stays as it was
+
+
+def outcome_known_at(df: pd.DataFrame) -> pd.Series:
+    """The moment it's settled whether an order is late, whichever way it goes.
+
+    The promise is a calendar date. Once that day is over, the order has either
+    arrived (on time) or it hasn't (late).
+    """
+    return df["order_estimated_delivery_date"].dt.normalize() + pd.Timedelta(days=1)
+
+
+def known_at_cutoff(df: pd.DataFrame, cutoff: pd.Timestamp) -> pd.Series:
+    """The orders a model trained at `cutoff` may learn from.
+
+    The rule asks whether the promised date has passed, not whether the order
+    has been delivered. On-time orders are delivered sooner than late ones, so
+    "delivered before the cutoff" would fill the last few weeks with punctual
+    orders. The promised date is set at purchase, so this rule can't favor
+    either outcome.
+    """
+    return (df["order_purchase_timestamp"] < cutoff) & (outcome_known_at(df) <= cutoff)
 
 
 def prior_rate(df: pd.DataFrame, key: str, overall: float) -> pd.DataFrame:
@@ -85,15 +111,15 @@ def network_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def build_features(fact: pd.DataFrame, cutoff: pd.Timestamp) -> pd.DataFrame:
+def build_features(fact: pd.DataFrame, cutoff: pd.Timestamp, may_train=known_at_cutoff) -> pd.DataFrame:
     df = fact.copy()
     df["seller_state"] = df["route_id"].str.split("->").str[0]
     df["is_intrastate"] = (df["seller_state"] == df["customer_state"]).astype(str)
     df["purchase_month"] = df["order_purchase_timestamp"].dt.month
-    df["purchase_weekday"] = df["order_purchase_timestamp"].dt.dayofweek
+    df["purchase_weekday"] = df["order_purchase_timestamp"].dt.day_of_week
     df[TARGET] = df[TARGET].astype(int)
-    # The overall rate used for smoothing comes from the training period only
-    overall = df.loc[df["order_purchase_timestamp"] < cutoff, TARGET].mean()
+    # The overall rate used for smoothing comes from the training orders only
+    overall = df.loc[may_train(df, cutoff), TARGET].mean()
     df = prior_rate(df, "seller_id", overall)
     df = prior_rate(df, "route_id", overall)
     return network_features(df)
@@ -110,7 +136,7 @@ def _preprocessor(scale: bool) -> ColumnTransformer:
     ])
 
 
-def models() -> dict[str, Pipeline]:
+def models(seed: int = 42) -> dict[str, Pipeline]:
     return {
         "logistic_regression": Pipeline([
             ("prep", _preprocessor(scale=True)),
@@ -119,7 +145,7 @@ def models() -> dict[str, Pipeline]:
         "gradient_boosting": Pipeline([
             ("prep", _preprocessor(scale=False)),
             ("clf", HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05,
-                                                   class_weight="balanced", random_state=42)),
+                                                   class_weight="balanced", random_state=seed)),
         ]),
     }
 
@@ -131,11 +157,16 @@ def top_decile_capture(y_true: np.ndarray, scores: np.ndarray) -> float:
     return y_true[top].sum() / max(1, y_true.sum())
 
 
-def evaluate_fold(fact: pd.DataFrame, cutoff: pd.Timestamp, end: pd.Timestamp):
-    """Train on orders before `cutoff`, test on orders in [cutoff, end)."""
-    df = build_features(fact, cutoff)   # features may use any delivery known at purchase time
+def evaluate_fold(fact: pd.DataFrame, cutoff: pd.Timestamp, end: pd.Timestamp,
+                  may_train=known_at_cutoff, seed: int = 42):
+    """Train on orders whose outcome was known at `cutoff`, test on orders placed in [cutoff, end).
+
+    `may_train(df, cutoff)` picks the training orders. scripts/compare_training_rules.py
+    passes other rules to show what each one does to the scores.
+    """
+    df = build_features(fact, cutoff, may_train)   # features may use any delivery known at purchase time
     df = df[df["order_purchase_timestamp"] < end]
-    train = df[df["order_purchase_timestamp"] < cutoff]
+    train = df[may_train(df, cutoff)]
     # Skip the first 60 days of data, where every track record is still empty
     train = train[train["order_purchase_timestamp"]
                   >= train["order_purchase_timestamp"].min() + pd.Timedelta(days=60)]
@@ -146,11 +177,12 @@ def evaluate_fold(fact: pd.DataFrame, cutoff: pd.Timestamp, end: pd.Timestamp):
     fold = {
         "test_period": [str(cutoff.date()), str(end.date())],
         "train_rows": len(train), "test_rows": len(test),
+        "train_late_rate": round(float(y_train.mean()), 4),
         "test_late_rate": round(float(y_test.mean()), 4),
         "models": {},
     }
     fitted = {}
-    for name, pipe in models().items():
+    for name, pipe in models(seed).items():
         pipe.fit(X_train, y_train)
         p = pipe.predict_proba(X_test)[:, 1]
         fitted[name] = pipe
@@ -163,12 +195,8 @@ def evaluate_fold(fact: pd.DataFrame, cutoff: pd.Timestamp, end: pd.Timestamp):
     return fold, fitted, test
 
 
-def train_and_evaluate(fact: pd.DataFrame, n_folds: int = 3, test_months: int = 3) -> dict:
-    """Rolling backtest: n_folds consecutive test windows, each trained on everything before it.
-
-    One test window can flatter or punish a model by luck of the season, so the
-    model is judged on several windows, ending at the censoring cutoff.
-    """
+def backtest_windows(fact: pd.DataFrame, n_folds: int = 3, test_months: int = 3) -> list[tuple]:
+    """Consecutive test windows as (start, end), oldest first, ending at the censoring cutoff."""
     snapshot = fact["order_delivered_customer_date"].max()
     end = (snapshot - pd.Timedelta(days=CENSOR_BUFFER_DAYS)).normalize()
 
@@ -177,9 +205,17 @@ def train_and_evaluate(fact: pd.DataFrame, n_folds: int = 3, test_months: int = 
         start = (end - pd.DateOffset(months=test_months)).normalize()
         windows.insert(0, (start, end))
         end = start
+    return windows
 
+
+def train_and_evaluate(fact: pd.DataFrame, n_folds: int = 3, test_months: int = 3) -> dict:
+    """Rolling backtest: consecutive test windows, each trained on what was known when it starts.
+
+    One test window can flatter or punish a model by luck of the season, so the
+    model is judged on several windows.
+    """
     folds, fitted, test = [], None, None
-    for start, stop in windows:
+    for start, stop in backtest_windows(fact, n_folds, test_months):
         fold, fitted, test = evaluate_fold(fact, start, stop)
         folds.append(fold)
 
@@ -195,6 +231,8 @@ def train_and_evaluate(fact: pd.DataFrame, n_folds: int = 3, test_months: int = 
                                  scoring="average_precision", n_repeats=5, random_state=42)
 
     results = {
+        "training_rule": "promised delivery date passed before the test window starts",
+        "scikit_learn": sklearn.__version__,   # gradient boosting shifts a little between versions
         "folds": folds,
         "mean_over_folds": mean,
         "best_model": best,
@@ -203,5 +241,5 @@ def train_and_evaluate(fact: pd.DataFrame, n_folds: int = 3, test_months: int = 
             key=lambda kv: -kv[1])),
     }
     config.REPORTS_DIR.mkdir(exist_ok=True)
-    (config.REPORTS_DIR / "model_metrics.json").write_text(json.dumps(results, indent=2))
+    (config.REPORTS_DIR / METRICS_FILE).write_text(json.dumps(results, indent=2) + "\n")
     return results

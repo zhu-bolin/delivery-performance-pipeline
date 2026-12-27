@@ -31,14 +31,15 @@ def main() -> None:
 
     if args.command in ("model", "all"):
         fact = pd.read_sql("SELECT * FROM fact_shipment", engine,
-                           parse_dates=["order_purchase_timestamp", "order_delivered_customer_date"])
+                           parse_dates=["order_purchase_timestamp", "order_delivered_customer_date",
+                                        "order_estimated_delivery_date"])
         results = model.train_and_evaluate(fact)
         for f in results["folds"]:
             best = f["models"][results["best_model"]]
             print(f"  test {f['test_period'][0]} to {f['test_period'][1]}: late rate {f['test_late_rate']:.1%}, "
                   f"AUC-PR {best['auc_pr']:.3f} ({best['auc_pr_lift']}x random), "
                   f"AUC-ROC {best['auc_roc']:.3f}, top 10% catches {best['top_decile_capture']:.0%} of late orders")
-        print(f"Best model: {results['best_model']} (full results in reports/model_metrics.json)")
+        print(f"Best model: {results['best_model']} (full results in reports/{model.METRICS_FILE})")
 
     if args.command in ("report", "all"):
         findings = report.make_report(engine)

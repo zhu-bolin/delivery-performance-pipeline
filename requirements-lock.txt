@@ -1,0 +1,27 @@
+# Exact versions behind reports/model_metrics_corrected.json and reports/training_rules.json (Python 3.13).
+# requirements.txt has the minimum versions; use this file to reproduce those numbers.
+cloudpickle==3.1.3
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+iniconfig==2.3.1
+joblib==1.6.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+narwhals==2.31.0
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+pluggy==1.7.0
+pygments==2.21.1
+pyodbc==5.5.0
+pyparsing==3.3.4
+pytest==9.2.0
+python-dateutil==4.0.0
+scikit-learn==1.10.0
+scipy==1.18.1
+sqlalchemy==2.1.10
+threadpoolctl==3.8.0
+typing-extensions==4.16.0
+tzdata==2026.6

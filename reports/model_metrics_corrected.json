@@ -1,0 +1,112 @@
+{
+  "training_rule": "promised delivery date passed before the test window starts",
+  "scikit_learn": "1.10.0",
+  "folds": [
+    {
+      "test_period": [
+        "2017-11-18",
+        "2018-02-18"
+      ],
+      "train_rows": 29948,
+      "test_rows": 20881,
+      "train_late_rate": 0.0362,
+      "test_late_rate": 0.0913,
+      "models": {
+        "logistic_regression": {
+          "auc_pr": 0.1019,
+          "auc_pr_lift": 1.12,
+          "auc_roc": 0.5223,
+          "top_decile_capture": 0.1285
+        },
+        "gradient_boosting": {
+          "auc_pr": 0.126,
+          "auc_pr_lift": 1.38,
+          "auc_roc": 0.5887,
+          "top_decile_capture": 0.1552
+        }
+      }
+    },
+    {
+      "test_period": [
+        "2018-02-18",
+        "2018-05-18"
+      ],
+      "train_rows": 48159,
+      "test_rows": 21317,
+      "train_late_rate": 0.0548,
+      "test_late_rate": 0.1196,
+      "models": {
+        "logistic_regression": {
+          "auc_pr": 0.2154,
+          "auc_pr_lift": 1.8,
+          "auc_roc": 0.6872,
+          "top_decile_capture": 0.2157
+        },
+        "gradient_boosting": {
+          "auc_pr": 0.2775,
+          "auc_pr_lift": 2.32,
+          "auc_roc": 0.7092,
+          "top_decile_capture": 0.2855
+        }
+      }
+    },
+    {
+      "test_period": [
+        "2018-05-18",
+        "2018-08-18"
+      ],
+      "train_rows": 69322,
+      "test_rows": 19063,
+      "train_late_rate": 0.0765,
+      "test_late_rate": 0.0389,
+      "models": {
+        "logistic_regression": {
+          "auc_pr": 0.0788,
+          "auc_pr_lift": 2.02,
+          "auc_roc": 0.7183,
+          "top_decile_capture": 0.2022
+        },
+        "gradient_boosting": {
+          "auc_pr": 0.0529,
+          "auc_pr_lift": 1.36,
+          "auc_roc": 0.5923,
+          "top_decile_capture": 0.155
+        }
+      }
+    }
+  ],
+  "mean_over_folds": {
+    "logistic_regression": {
+      "auc_pr": 0.132,
+      "auc_pr_lift": 1.6467,
+      "auc_roc": 0.6426,
+      "top_decile_capture": 0.1821
+    },
+    "gradient_boosting": {
+      "auc_pr": 0.1521,
+      "auc_pr_lift": 1.6867,
+      "auc_roc": 0.6301,
+      "top_decile_capture": 0.1986
+    }
+  },
+  "best_model": "gradient_boosting",
+  "feature_importance_latest_fold": {
+    "promised_days": 0.0129,
+    "order_volume_7d": 0.0041,
+    "weight_kg": 0.0006,
+    "n_items": 0.0004,
+    "purchase_month": 0.0004,
+    "price_total": 0.0002,
+    "n_sellers": 0.0002,
+    "purchase_weekday": 0.0001,
+    "seller_prior_shipments": 0.0001,
+    "seller_state": 0.0001,
+    "distance_km": -0.0,
+    "seller_prior_late_rate": -0.0012,
+    "route_prior_late_rate": -0.0019,
+    "customer_state": -0.002,
+    "freight_total": -0.0021,
+    "network_late_rate_14d": -0.0031,
+    "is_intrastate": -0.0056
+  }
+}

@@ -69,19 +69,41 @@ Only 51 of 96,478 delivered orders are dropped. A blunter "drop anything weird" 
 - **Features known at purchase time only:** distance, weight, freight, items, promised days, states, and month/weekday.
 - **Track records count only shipments already delivered before the order was placed:** seller and route late rates (smoothed), network late rate over the last 14 days, and order volume over the last 7 days. Tests in `tests/` check this.
 - **Censoring handled:** the data is a snapshot, and late orders from its final weeks were still in transit, which makes recent months look too good. Orders placed within 45 days of the snapshot are excluded.
-- **Rolling backtest:** three 3-month test windows, each trained on orders placed before it starts.
+- **Only outcomes known at the time:** an order goes into training once its promised date has passed. By then it has either arrived or it's late.
+- **Rolling backtest:** three 3-month test windows, each trained on what was known when it starts.
 
-**Known issue: some outcomes leak into training.** 3.6% to 6.5% of the training orders hadn't been delivered yet when their test window starts, so for most of them nobody could know whether they'd be late. The model trains on the outcome anyway, which makes the scores below too good. The fix is to leave out the 45 days before each test window, as is already done at the end of the data, and any older order still undelivered. In a trial run with that change, logistic regression's lift fell from 1.2×, 2.1× and 2.2× to 1.1×, 1.7× and 2.0×. The code and the table still show the original run.
+| Test window | Late rate | Model | AUC-PR (lift over random) | AUC-ROC | Riskiest 10% catches |
+|---|---:|---|---:|---:|---:|
+| Nov 2017 – Feb 2018 | 9.1% | logistic regression | 0.10 (1.1×) | 0.52 | 13% of late orders |
+| | | gradient boosting | 0.13 (1.4×) | 0.59 | 16% |
+| Feb – May 2018 | 12.0% | logistic regression | 0.22 (1.8×) | 0.69 | 22% |
+| | | gradient boosting | 0.28 (2.3×) | 0.71 | 29% |
+| May – Aug 2018 | 3.9% | logistic regression | 0.08 (2.0×) | 0.72 | 20% |
+| | | gradient boosting | 0.05 (1.4×) | 0.59 | 15% |
 
-| Test window | Late rate | AUC-PR (lift over random) | AUC-ROC | Riskiest 10% catches |
-|---|---:|---:|---:|---:|
-| Nov 2017 – Feb 2018 | 9.1% | 0.11 (1.2×) | 0.55 | 14% of late orders |
-| Feb – May 2018 | 12.0% | 0.25 (2.1×) | 0.72 | 25% |
-| May – Aug 2018 | 3.9% | 0.09 (2.2×) | 0.73 | 22% |
+*Full results are in `reports/model_metrics_corrected.json`.*
 
-*Logistic regression shown. Gradient boosting was about the same on average (1.8× lift) but better in the first window (1.7×) and worse in the last (1.5×). Full results are in `reports/model_metrics.json`.*
+**What this says:** what's known at checkout gives a modest signal, 1.1 to 2.3 times better than random depending on the quarter and the model. In the first window, which includes Black Friday, logistic regression can't be told apart from random (95% interval 0.97× to 1.30×). Neither model is reliably the better one: gradient boosting wins the first two windows and loses the last. In the last window the most useful feature was how long the promise was, then recent order volume. The model can rank orders for a closer look. It can't say why they'd be late, or what would prevent it.
 
-**What this says:** what's known at checkout gives a modest signal, about 2× better than random in the last two windows. In the first one, which includes Black Friday, logistic regression did little better than random. In the last window the strongest feature was the size of the promise window, followed by recent order volume and the recent late rate across the network. The model can rank orders for a closer look. It can't say why they'd be late, or what would prevent it.
+### Correction (December 2026)
+
+The first version trained on every order placed before a test window. For 1,997, 3,381 and 2,647 of them, nobody could have known yet whether they'd be late, so the scores were too good. The original run is still in `reports/model_metrics.json`.
+
+| Lift over random | Nov – Feb | Feb – May | May – Aug |
+|---|---:|---:|---:|
+| Logistic regression, original | 1.21× | 2.06× | 2.19× |
+| Logistic regression, corrected | 1.12× | 1.80× | 2.02× |
+| Gradient boosting, original | 1.71× | 2.11× | 1.54× |
+| Gradient boosting, corrected | 1.38× | 2.32× | 1.36× |
+
+The test windows and their orders are the same in both, and so are the data files. The original code, run again on them, gives the original results exactly.
+
+- **Why the scores moved.** The leaked orders were placed in the last few weeks before each window and were two to three times as likely to be late as the rest. Their outcomes only became known during the window, so training on them gave the model a look at how it would begin. Having fewer training orders isn't the reason. Trimming the original set to the corrected size at random left logistic regression at 1.19×, 2.06× and 2.19×.
+- **Why gradient boosting went up in one window.** It moves by about 0.1 to 0.3 with the random seed alone. Over ten seeds that window averages 2.23× before and 2.29× after, which is no real change. The other two fall, from 1.69× to 1.48× and from 1.56× to 1.33×.
+- **Why not train on delivered orders.** On-time orders are delivered sooner than late ones. Of the orders placed in the last 45 days before a window, 5% to 7% turned out late, but only 1.4% to 1.9% of the ones already delivered. Gradient boosting trained that way scores about the same as random in the first two windows (1.07× and 0.94×).
+- **Why not leave a 45-day gap.** It throws away 3,381 to 4,845 outcomes that were already known, and it still lets in three that weren't, because some promises are longer than 45 days.
+
+`scripts/compare_training_rules.py` runs all of these comparisons and writes `reports/training_rules.json`.
 
 ## Run it
 
@@ -97,6 +119,9 @@ pip install -r requirements.txt
 $env:PYTHONPATH = "src"
 python -m dpp all
 
+# Compare the ways of choosing training orders (about 3 minutes):
+python scripts\compare_training_rules.py
+
 # Load into SQL Server instead:
 sqlcmd -S localhost\SQLEXPRESS -E -Q "CREATE DATABASE delivery"
 $env:DPP_DB_URL = "mssql+pyodbc://@localhost\SQLEXPRESS/delivery?driver=ODBC+Driver+18+for+SQL+Server&trusted_connection=yes&TrustServerCertificate=yes"
@@ -105,13 +130,19 @@ python -m dpp all
 pytest
 ```
 
+`requirements.txt` has minimum versions. The corrected results were made with the exact versions in `requirements-lock.txt` on Python 3.13, from the Kaggle files. With those, the original code also gives `reports/model_metrics.json` and `reports/findings.json` value for value. [Olist's own repository](https://github.com/olist/work-at-olist-data) has a slightly different copy of the data, and on that one the lifts move by up to 0.04.
+
 Then build the dashboard by following [`powerbi/README.md`](powerbi/README.md).
 
 ## Limitations
 
+- **Only the SQLite build is tested.** The results here and the automatic tests use it. The SQL Server option runs the same code and views, but nothing in this repo checks it.
 - **One retailer's marketplace, not a carrier's network.** There are no scan events between handoff and delivery, so "last mile" here means the whole carrier leg.
 - **Distances are straight lines** between zip-prefix centroids, not road distance.
 - **Orders with several sellers** are attributed to the seller of the first item.
+- **Only delivered orders are counted.** Another 1,725 orders were past their promised date and still marked shipped or in progress when the data ends. Counting them as missed would make the on-time rate 91.6% instead of 93.3%. The three test windows leave out 338, 392 and 195 of them.
+- **Recent order volume is counted from delivered orders too,** because the fact table has no others. That's 97% of all orders. In a one-time check, counting every order placed moved the lifts by 0.05 at most.
+- **The data thins out before it ends.** The last delivery is a straggler on October 2, 2018, but all except 59 arrived by August 31. The 45-day margin is measured from the straggler, so the last week or so of the third window may be missing slow orders.
 
 ## Data
 
