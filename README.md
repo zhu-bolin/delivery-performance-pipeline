@@ -10,11 +10,11 @@ The KPI definitions in this pipeline are catalogued and reconciled against other
 
 From 96,427 delivered shipments across 2,959 sellers and 408 state-to-state routes:
 
-- **93.3% arrived on time, but the promises were heavily padded.** Customers were promised about 24 days on average, and the actual average was 12.5 days. Even with an 11-day buffer, 6,491 shipments still missed.
-- **Lateness happens in the carrier leg, not the warehouse.** Late shipments spent 27.1 days between carrier handoff and delivery, compared with 8.0 for on-time ones. Seller handling was 5.6 vs 2.7 days. The last mile accounts for about 19 of the 22 extra days.
-- **The busiest interstate lane is one of the worst.** São Paulo → Rio de Janeiro carried 8,154 shipments at 86% on-time. São Paulo → São Paulo carried 30,731 at 95%. Overall, interstate shipments run 92% on-time vs 96% within a state.
-- **Lateness costs customer trust fast.** The average review is 4.3/5 when an order arrives 7+ days early, 3.3 when it's 1–3 days late, and 1.7 when it's 8+ days late.
-- **Bad months are network-wide events, not bad orders.** On-time rate fell to 88% in Nov 2017 (Black Friday) and 81% in Mar 2018. It was 97–99% in calm months.
+- **93.3% arrived on time, but the promises were long.** Customers were promised about 24 days on average, and the actual average was 12.5 days. Even with an 11-day buffer, 6,491 shipments still missed.
+- **Most of the extra time comes after the hand-off to the carrier.** Late shipments took 27.1 days from hand-off to delivery, compared with 8.0 for on-time ones. That's about 19 of the 22 extra days. Sellers were slower too, at 5.6 vs 2.7 days. There are no scans between hand-off and delivery, so the data can't show where in that leg the time went, or why.
+- **The busiest interstate lane is one of the worst.** São Paulo → Rio de Janeiro carried 8,154 shipments at 86% on-time, the third lowest of the 38 routes with at least 300 shipments. São Paulo → São Paulo carried 30,731 at 95%. Overall, interstate shipments run 92% on-time vs 96% within a state.
+- **Late orders get much lower reviews.** The average review is 4.3/5 when an order arrives 7+ days early, 3.3 when it's 1–3 days late, and 1.7 when it's 8+ days late.
+- **In the bad months, most routes got worse together.** On-time rate fell to 88% in Nov 2017 (the month of Black Friday), 86% in Feb 2018 and 81% in Mar 2018. Every other month from Jan 2017 to Aug 2018 was between 93% and 99%. In those three months, 78% to 90% of the routes with at least 30 shipments did worse than their own average in the other months. The data doesn't say what caused it.
 
 ![On-time rate by month](reports/monthly_on_time.png)
 ![Least reliable routes](reports/worst_routes.png)
@@ -107,7 +107,7 @@ Then build the dashboard by following [`powerbi/README.md`](powerbi/README.md).
 
 ## Limitations
 
-- **One retailer's marketplace, not a carrier's network.** There are no scan events between handoff and delivery, so the "last mile" bucket covers the whole carrier leg.
+- **One retailer's marketplace, not a carrier's network.** There are no scan events between handoff and delivery, so "last mile" here means the whole carrier leg.
 - **Distances are straight lines** between zip-prefix centroids, not road distance.
 - **Orders with several sellers** are attributed to the seller of the first item.
 
