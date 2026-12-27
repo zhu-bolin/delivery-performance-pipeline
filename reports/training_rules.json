@@ -1,0 +1,473 @@
+{
+  "scikit_learn": "1.10.0",
+  "windows": [
+    {
+      "test_period": [
+        "2017-11-18",
+        "2018-02-18"
+      ],
+      "rules": {
+        "placed before the cutoff (original)": {
+          "train_rows": 33333,
+          "train_late_rate": 0.0378,
+          "unknown_at_cutoff": 1997,
+          "late_rate_last_45_days": 0.0483,
+          "logistic_regression": {
+            "auc_pr": 0.1102,
+            "auc_pr_lift": 1.21,
+            "auc_roc": 0.5498,
+            "top_decile_capture": 0.1379
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.1595,
+            "auc_pr_lift": 1.75,
+            "auc_roc": 0.6405,
+            "top_decile_capture": 0.2108
+          }
+        },
+        "delivered before the cutoff": {
+          "train_rows": 31267,
+          "train_late_rate": 0.0325,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0192,
+          "logistic_regression": {
+            "auc_pr": 0.1001,
+            "auc_pr_lift": 1.1,
+            "auc_roc": 0.5289,
+            "top_decile_capture": 0.1049
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.0934,
+            "auc_pr_lift": 1.02,
+            "auc_roc": 0.4749,
+            "top_decile_capture": 0.1049
+          }
+        },
+        "placed 45+ days before": {
+          "train_rows": 26578,
+          "train_late_rate": 0.0351,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": null,
+          "logistic_regression": {
+            "auc_pr": 0.1024,
+            "auc_pr_lift": 1.12,
+            "auc_roc": 0.5205,
+            "top_decile_capture": 0.1217
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.1202,
+            "auc_pr_lift": 1.32,
+            "auc_roc": 0.5795,
+            "top_decile_capture": 0.1442
+          }
+        },
+        "placed 45+ days before and delivered": {
+          "train_rows": 26569,
+          "train_late_rate": 0.0348,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": null,
+          "logistic_regression": {
+            "auc_pr": 0.1019,
+            "auc_pr_lift": 1.12,
+            "auc_roc": 0.5189,
+            "top_decile_capture": 0.1253
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.1201,
+            "auc_pr_lift": 1.31,
+            "auc_roc": 0.5721,
+            "top_decile_capture": 0.1505
+          }
+        },
+        "delivered, or promised date passed": {
+          "train_rows": 31336,
+          "train_late_rate": 0.0346,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0315,
+          "logistic_regression": {
+            "auc_pr": 0.0991,
+            "auc_pr_lift": 1.09,
+            "auc_roc": 0.5231,
+            "top_decile_capture": 0.107
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.1012,
+            "auc_pr_lift": 1.11,
+            "auc_roc": 0.4931,
+            "top_decile_capture": 0.118
+          }
+        },
+        "promised date passed (corrected)": {
+          "train_rows": 29948,
+          "train_late_rate": 0.0362,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0444,
+          "logistic_regression": {
+            "auc_pr": 0.102,
+            "auc_pr_lift": 1.12,
+            "auc_roc": 0.5227,
+            "top_decile_capture": 0.129
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.1298,
+            "auc_pr_lift": 1.42,
+            "auc_roc": 0.5971,
+            "top_decile_capture": 0.162
+          }
+        }
+      },
+      "lift_95_percent_interval": {
+        "placed before the cutoff (original)": {
+          "logistic_regression": [
+            1.05,
+            1.41
+          ],
+          "gradient_boosting": [
+            1.61,
+            1.93
+          ]
+        },
+        "promised date passed (corrected)": {
+          "logistic_regression": [
+            0.97,
+            1.31
+          ],
+          "gradient_boosting": [
+            1.32,
+            1.58
+          ]
+        }
+      },
+      "test_rows": 20881,
+      "test_late_rate": 0.0913,
+      "original_rule_trimmed_to_corrected_size": {
+        "logistic_regression": 1.19,
+        "gradient_boosting": 1.67
+      },
+      "gradient_boosting_lift_over_10_seeds": {
+        "placed before the cutoff (original)": {
+          "min": 1.61,
+          "mean": 1.7,
+          "max": 1.78
+        },
+        "promised date passed (corrected)": {
+          "min": 1.4,
+          "mean": 1.51,
+          "max": 1.7
+        }
+      }
+    },
+    {
+      "test_period": [
+        "2018-02-18",
+        "2018-05-18"
+      ],
+      "rules": {
+        "placed before the cutoff (original)": {
+          "train_rows": 54214,
+          "train_late_rate": 0.0584,
+          "unknown_at_cutoff": 3381,
+          "late_rate_last_45_days": 0.0711,
+          "logistic_regression": {
+            "auc_pr": 0.2465,
+            "auc_pr_lift": 2.06,
+            "auc_roc": 0.7213,
+            "top_decile_capture": 0.2537
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.2578,
+            "auc_pr_lift": 2.15,
+            "auc_roc": 0.7075,
+            "top_decile_capture": 0.2769
+          }
+        },
+        "delivered before the cutoff": {
+          "train_rows": 50695,
+          "train_late_rate": 0.0494,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0146,
+          "logistic_regression": {
+            "auc_pr": 0.1955,
+            "auc_pr_lift": 1.63,
+            "auc_roc": 0.6705,
+            "top_decile_capture": 0.1898
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.1106,
+            "auc_pr_lift": 0.92,
+            "auc_roc": 0.4697,
+            "top_decile_capture": 0.0839
+          }
+        },
+        "placed 45+ days before": {
+          "train_rows": 43883,
+          "train_late_rate": 0.0554,
+          "unknown_at_cutoff": 3,
+          "late_rate_last_45_days": null,
+          "logistic_regression": {
+            "auc_pr": 0.188,
+            "auc_pr_lift": 1.57,
+            "auc_roc": 0.646,
+            "top_decile_capture": 0.1827
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.2337,
+            "auc_pr_lift": 1.95,
+            "auc_roc": 0.6753,
+            "top_decile_capture": 0.2537
+          }
+        },
+        "placed 45+ days before and delivered": {
+          "train_rows": 43852,
+          "train_late_rate": 0.0548,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": null,
+          "logistic_regression": {
+            "auc_pr": 0.2002,
+            "auc_pr_lift": 1.67,
+            "auc_roc": 0.6691,
+            "top_decile_capture": 0.1937
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.2164,
+            "auc_pr_lift": 1.81,
+            "auc_roc": 0.676,
+            "top_decile_capture": 0.2349
+          }
+        },
+        "delivered, or promised date passed": {
+          "train_rows": 50833,
+          "train_late_rate": 0.052,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0302,
+          "logistic_regression": {
+            "auc_pr": 0.1931,
+            "auc_pr_lift": 1.61,
+            "auc_roc": 0.6505,
+            "top_decile_capture": 0.1984
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.1836,
+            "auc_pr_lift": 1.53,
+            "auc_roc": 0.6118,
+            "top_decile_capture": 0.2067
+          }
+        },
+        "promised date passed (corrected)": {
+          "train_rows": 48159,
+          "train_late_rate": 0.0548,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0488,
+          "logistic_regression": {
+            "auc_pr": 0.2146,
+            "auc_pr_lift": 1.79,
+            "auc_roc": 0.6866,
+            "top_decile_capture": 0.2153
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.2807,
+            "auc_pr_lift": 2.35,
+            "auc_roc": 0.7088,
+            "top_decile_capture": 0.2945
+          }
+        }
+      },
+      "lift_95_percent_interval": {
+        "placed before the cutoff (original)": {
+          "logistic_regression": [
+            1.88,
+            2.27
+          ],
+          "gradient_boosting": [
+            1.95,
+            2.4
+          ]
+        },
+        "promised date passed (corrected)": {
+          "logistic_regression": [
+            1.66,
+            1.97
+          ],
+          "gradient_boosting": [
+            2.12,
+            2.59
+          ]
+        }
+      },
+      "test_rows": 21317,
+      "test_late_rate": 0.1196,
+      "original_rule_trimmed_to_corrected_size": {
+        "logistic_regression": 2.05,
+        "gradient_boosting": 2.28
+      },
+      "gradient_boosting_lift_over_10_seeds": {
+        "placed before the cutoff (original)": {
+          "min": 2.16,
+          "mean": 2.24,
+          "max": 2.33
+        },
+        "promised date passed (corrected)": {
+          "min": 2.22,
+          "mean": 2.3,
+          "max": 2.37
+        }
+      }
+    },
+    {
+      "test_period": [
+        "2018-05-18",
+        "2018-08-18"
+      ],
+      "rules": {
+        "placed before the cutoff (original)": {
+          "train_rows": 75531,
+          "train_late_rate": 0.0757,
+          "unknown_at_cutoff": 2647,
+          "late_rate_last_45_days": 0.0538,
+          "logistic_regression": {
+            "auc_pr": 0.0855,
+            "auc_pr_lift": 2.2,
+            "auc_roc": 0.7353,
+            "top_decile_capture": 0.2156
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.0604,
+            "auc_pr_lift": 1.55,
+            "auc_roc": 0.6402,
+            "top_decile_capture": 0.1887
+          }
+        },
+        "delivered before the cutoff": {
+          "train_rows": 72784,
+          "train_late_rate": 0.0715,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0139,
+          "logistic_regression": {
+            "auc_pr": 0.085,
+            "auc_pr_lift": 2.18,
+            "auc_roc": 0.7347,
+            "top_decile_capture": 0.221
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.05,
+            "auc_pr_lift": 1.29,
+            "auc_roc": 0.5689,
+            "top_decile_capture": 0.1671
+          }
+        },
+        "placed 45+ days before": {
+          "train_rows": 64488,
+          "train_late_rate": 0.0794,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": null,
+          "logistic_regression": {
+            "auc_pr": 0.0763,
+            "auc_pr_lift": 1.96,
+            "auc_roc": 0.7132,
+            "top_decile_capture": 0.1954
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.0507,
+            "auc_pr_lift": 1.3,
+            "auc_roc": 0.5734,
+            "top_decile_capture": 0.1509
+          }
+        },
+        "placed 45+ days before and delivered": {
+          "train_rows": 64454,
+          "train_late_rate": 0.079,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": null,
+          "logistic_regression": {
+            "auc_pr": 0.0769,
+            "auc_pr_lift": 1.98,
+            "auc_roc": 0.7148,
+            "top_decile_capture": 0.1968
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.0536,
+            "auc_pr_lift": 1.38,
+            "auc_roc": 0.591,
+            "top_decile_capture": 0.1496
+          }
+        },
+        "delivered, or promised date passed": {
+          "train_rows": 72884,
+          "train_late_rate": 0.0728,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0217,
+          "logistic_regression": {
+            "auc_pr": 0.0844,
+            "auc_pr_lift": 2.17,
+            "auc_roc": 0.733,
+            "top_decile_capture": 0.2129
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.0575,
+            "auc_pr_lift": 1.48,
+            "auc_roc": 0.6412,
+            "top_decile_capture": 0.1644
+          }
+        },
+        "promised date passed (corrected)": {
+          "train_rows": 69322,
+          "train_late_rate": 0.0765,
+          "unknown_at_cutoff": 0,
+          "late_rate_last_45_days": 0.0376,
+          "logistic_regression": {
+            "auc_pr": 0.0789,
+            "auc_pr_lift": 2.03,
+            "auc_roc": 0.7191,
+            "top_decile_capture": 0.2049
+          },
+          "gradient_boosting": {
+            "auc_pr": 0.0537,
+            "auc_pr_lift": 1.38,
+            "auc_roc": 0.5885,
+            "top_decile_capture": 0.159
+          }
+        }
+      },
+      "lift_95_percent_interval": {
+        "placed before the cutoff (original)": {
+          "logistic_regression": [
+            1.9,
+            2.71
+          ],
+          "gradient_boosting": [
+            1.28,
+            2.07
+          ]
+        },
+        "promised date passed (corrected)": {
+          "logistic_regression": [
+            1.76,
+            2.52
+          ],
+          "gradient_boosting": [
+            1.16,
+            1.83
+          ]
+        }
+      },
+      "test_rows": 19063,
+      "test_late_rate": 0.0389,
+      "original_rule_trimmed_to_corrected_size": {
+        "logistic_regression": 2.19,
+        "gradient_boosting": 1.51
+      },
+      "gradient_boosting_lift_over_10_seeds": {
+        "placed before the cutoff (original)": {
+          "min": 1.49,
+          "mean": 1.57,
+          "max": 1.67
+        },
+        "promised date passed (corrected)": {
+          "min": 1.3,
+          "mean": 1.34,
+          "max": 1.41
+        }
+      }
+    }
+  ]
+}
