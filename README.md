@@ -69,7 +69,9 @@ Only 51 of 96,478 delivered orders are dropped. A blunter "drop anything weird" 
 - **Features known at purchase time only:** distance, weight, freight, items, promised days, states, and month/weekday.
 - **Track records count only shipments already delivered before the order was placed:** seller and route late rates (smoothed), network late rate over the last 14 days, and order volume over the last 7 days. Tests in `tests/` check this.
 - **Censoring handled:** the data is a snapshot, and late orders from its final weeks were still in transit, which makes recent months look too good. Orders placed within 45 days of the snapshot are excluded.
-- **Rolling backtest:** three 3-month test windows, each trained only on earlier data.
+- **Rolling backtest:** three 3-month test windows, each trained on orders placed before it starts.
+
+**Known issue: some outcomes leak into training.** 3.6% to 6.5% of the training orders hadn't been delivered yet when their test window starts, so for most of them nobody could know whether they'd be late. The model trains on the outcome anyway, which makes the scores below too good. The fix is to leave out the 45 days before each test window, as is already done at the end of the data, and any older order still undelivered. In a trial run with that change, logistic regression's lift fell from 1.2×, 2.1× and 2.2× to 1.1×, 1.7× and 2.0×. The code and the table still show the original run.
 
 | Test window | Late rate | AUC-PR (lift over random) | AUC-ROC | Riskiest 10% catches |
 |---|---:|---:|---:|---:|
@@ -77,9 +79,9 @@ Only 51 of 96,478 delivered orders are dropped. A blunter "drop anything weird" 
 | Feb – May 2018 | 12.0% | 0.25 (2.1×) | 0.72 | 25% |
 | May – Aug 2018 | 3.9% | 0.09 (2.2×) | 0.73 | 22% |
 
-*Logistic regression shown. Gradient boosting was nearly identical on average (1.8× lift); full results are in `reports/model_metrics.json`.*
+*Logistic regression shown. Gradient boosting was about the same on average (1.8× lift) but better in the first window (1.7×) and worse in the last (1.5×). Full results are in `reports/model_metrics.json`.*
 
-**What this says:** order-level features give a real but modest signal, about 2× better than random in normal periods. They fall apart when the whole network is hit, as in the Black Friday window. The strongest feature is the size of the promise window, followed by recent order volume and network congestion. So the main lever is capacity planning and promise-setting during peaks, not picking out individual risky orders.
+**What this says:** what's known at checkout gives a modest signal, about 2× better than random in the last two windows. In the first one, which includes Black Friday, logistic regression did little better than random. In the last window the strongest feature was the size of the promise window, followed by recent order volume and the recent late rate across the network. The model can rank orders for a closer look. It can't say why they'd be late, or what would prevent it.
 
 ## Run it
 
