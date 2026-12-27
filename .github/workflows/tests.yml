@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Python the README promises, with whatever pip picks today
+          - python-version: "3.11"
+            requirements: requirements.txt
+          # What the committed results were made with
+          - python-version: "3.13"
+            requirements: requirements-lock.txt
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r ${{ matrix.requirements }}
+      # The tests build their own small dataset. The Olist files aren't in the repo (CC BY-NC-SA 4.0).
+      - run: pytest -q
